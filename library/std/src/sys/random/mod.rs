@@ -44,7 +44,11 @@ cfg_select! {
         mod hermit;
         pub use hermit::fill_bytes;
     }
-    any(target_os = "horizon", target_os = "cygwin") => {
+    target_os = "horizon" => {
+        mod horizon;
+        pub use horizon::fill_bytes;
+    }
+    target_os = "cygwin" => {
         // FIXME(horizon): add arc4random_buf to shim-3ds
         mod getrandom;
         pub use getrandom::fill_bytes;
@@ -121,7 +125,7 @@ cfg_select! {
     all(target_family = "wasm", target_os = "unknown"),
     all(target_os = "wasi", not(target_env = "p1")),
     target_os = "xous",
-    target_os = "vexos",
+    target_os = "vexos"
 )))]
 pub fn hashmap_random_keys() -> (u64, u64) {
     let mut buf = [0; 16];

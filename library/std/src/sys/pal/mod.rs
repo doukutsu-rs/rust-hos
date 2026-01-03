@@ -25,7 +25,7 @@
 pub mod common;
 
 cfg_select! {
-    unix => {
+    any(unix, target_os = "horizon") => {
         mod unix;
         pub use self::unix::*;
     }
